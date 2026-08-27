@@ -1,0 +1,130 @@
+{
+  "profile": {
+    "name": "Tanveer Ahmed",
+    "title": "Full Stack .NET Developer & ASP.NET Core Specialist",
+    "bio": "Dedicated Full Stack Software Developer with 4 years of professional experience specializing in robust backend engineering using ASP.NET Core Web API, C#, Entity Framework Core, and modern frontend development using React, Redux, and Redux-Saga.",
+    "location": "Lahore, Pakistan",
+    "email": "tanveerkabeerkhan328@gmail.com",
+    "github": "https://github.com/Tanveer600",
+    "portfolio": ""
+  },
+  "skills": {
+    "Backend Engineering": [
+      "ASP.NET Core Web API",
+      "C#",
+      "Entity Framework Core (EF Core)",
+      "LINQ Queries",
+      "Repository Pattern",
+      "Clean Architecture",
+      "Dependency Injection (DI)",
+      "JWT Authentication",
+      "RESTful Web Services"
+    ],
+    "Frontend Development": [
+      "React.js",
+      "Redux",
+      "Redux-Saga",
+      "CoreUI",
+      "Formik",
+      "Yup",
+      "JavaScript (ES6+)",
+      "HTML5/CSS3",
+      "Responsive Design"
+    ],
+    "Databases & Tools": [
+      "Microsoft SQL Server",
+      "Stored Procedures",
+      "Database Design",
+      "Git & GitHub Desktop",
+      "Docker Desktop",
+      "Postman",
+      "ngrok",
+      "Visual Studio"
+    ]
+  },
+  "projectCategories": {
+    "Enterprise & Full-Stack Systems": {
+      "icon": "💼",
+      "description": "Enterprise resource planning and advanced web applications",
+      "projects": [
+        {
+          "name": "Nexa ERP",
+          "description": "Comprehensive Enterprise Resource Planning (ERP) platform to streamline business workflows, inventory, and resource allocation using Clean Architecture and React.",
+          "tech": ["ASP.NET Core Web API", "C#", "Entity Framework Core", "React", "SQL Server"],
+          "type": "Featured"
+        },
+        {
+          "name": "Food Delivery Reporting & Analytics System",
+          "description": "Real-time reporting dashboards and data extraction pipelines mimicking high-volume food delivery platforms with optimized LINQ and SQL queries.",
+          "tech": ["ASP.NET Core Web API", "SQL Server", "LINQ", "React", "CoreUI"],
+          "type": "Featured"
+        },
+        {
+          "name": "Digital Data Logistics (DDL)",
+          "description": "Project focused on maintaining and managing employee enrollment records and tracking modules.",
+          "tech": ["ASP.NET Core", "SQL Server", "Web API"],
+          "url": "https://localhost:44382/Home/Login"
+        },
+        {
+          "name": "ERP Employee Management System",
+          "description": "Employee management ERP solution to streamline corporate HR records, attendance tracking, and internal data administration.",
+          "tech": ["ASP.NET Core", "SQL Server"],
+          "url": "https://localhost:44309/"
+        },
+        {
+          "name": "E-Commerce Web Project",
+          "description": "Dynamic e-commerce features with interactive frontend components and robust backend API endpoints.",
+          "tech": ["ASP.NET MVC 5", "AngularJS", "API", "SQL Server"]
+        }
+      ]
+    }
+  },
+  "stats": {
+    "totalProjects": 5,
+    "mainFocus": "ASP.NET Core Web API, C#, React, Redux-Saga, Clean Architecture"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology (BSIT)",
+      "institution": "University Of Lahore",
+      "cgpa": "3.2/4.0",
+      "year": 2023
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Developer",
+      "company": "Mcode Technologies",
+      "location": "Lahore, Pakistan",
+      "description": "Developing advanced reporting modules and backend services styled for food delivery platform analytics, optimizing complex LINQ queries and SQL Server operations."
+    },
+    {
+      "role": "Software Developer",
+      "company": "Techgenix Solution",
+      "location": "Lahore, Pakistan",
+      "description": "Engineered scalable enterprise applications and ERP systems utilizing ASP.NET Core Web API, Clean Architecture, and React with Redux-Saga."
+    },
+    {
+      "role": "Software Developer",
+      "company": "Code 5 Technologies",
+      "location": "Lahore, Pakistan",
+      "description": "Designed and maintained robust backend APIs and MVC web applications using .NET Framework and C# with efficient SQL queries."
+    }
+  ],
+  "highlights": {
+    "achievements": [
+      "4+ years of professional experience in full-stack .NET and React development",
+      "Expertise in Clean Architecture, Repository Pattern, and LINQ optimization",
+      "Architected scalable Enterprise Resource Planning (ERP) solutions",
+      "Developed high-performance real-time reporting and analytics modules"
+    ],
+    "technologiesExpertise": [
+      "ASP.NET Core Web API",
+      "C# & Entity Framework Core",
+      "React, Redux & Redux-Saga",
+      "Clean Architecture",
+      "Microsoft SQL Server",
+      "Full-Stack Web Development"
+    ]
+  }
+}
