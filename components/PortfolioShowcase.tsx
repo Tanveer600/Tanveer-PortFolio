@@ -26,7 +26,7 @@ export function PortfolioShowcase() {
 
   const categories = portfolioData.projectCategories as Record<string, Category>;
   const skills = portfolioData.skills;
-  const stats = portfolioData.stats;
+  const stats = portfolioData.stats as Record<string, unknown>;
 
   const filteredCategories = selectedCategory
     ? { [selectedCategory]: categories[selectedCategory] }
@@ -54,19 +54,18 @@ export function PortfolioShowcase() {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-4">
-              <p className="text-3xl font-bold text-purple-400">{stats.totalProjects}</p>
+              <p className="text-3xl font-bold text-purple-400">{String(stats.totalProjects ?? 0)}</p>
               <p className="text-gray-300 text-sm">Total Projects</p>
             </div>
             <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-4">
-              {/* Safely fallback if publicProjects isn't in JSON */}
               <p className="text-3xl font-bold text-blue-400">
-                {(stats as any).publicProjects ?? (stats as any).completedProjects ?? 0}
+                {String(stats.publicProjects ?? stats.completedProjects ?? 0)}
               </p>
               <p className="text-gray-300 text-sm">Public Projects</p>
             </div>
             <div className="bg-indigo-900/30 border border-indigo-500/30 rounded-lg p-4">
               <p className="text-3xl font-bold text-indigo-400">
-                {(stats as any).privateProjects ?? (stats as any).experienceYears ?? 0}
+                {String(stats.privateProjects ?? stats.experienceYears ?? 0)}
               </p>
               <p className="text-gray-300 text-sm">Private Projects</p>
             </div>
