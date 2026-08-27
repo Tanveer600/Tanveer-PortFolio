@@ -58,11 +58,16 @@ export function PortfolioShowcase() {
               <p className="text-gray-300 text-sm">Total Projects</p>
             </div>
             <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-4">
-              <p className="text-3xl font-bold text-blue-400">{stats.publicProjects}</p>
+              {/* Safely fallback if publicProjects isn't in JSON */}
+              <p className="text-3xl font-bold text-blue-400">
+                {(stats as any).publicProjects ?? (stats as any).completedProjects ?? 0}
+              </p>
               <p className="text-gray-300 text-sm">Public Projects</p>
             </div>
             <div className="bg-indigo-900/30 border border-indigo-500/30 rounded-lg p-4">
-              <p className="text-3xl font-bold text-indigo-400">{stats.privateProjects}</p>
+              <p className="text-3xl font-bold text-indigo-400">
+                {(stats as any).privateProjects ?? (stats as any).experienceYears ?? 0}
+              </p>
               <p className="text-gray-300 text-sm">Private Projects</p>
             </div>
             <div className="bg-pink-900/30 border border-pink-500/30 rounded-lg p-4">
@@ -244,7 +249,7 @@ export function PortfolioShowcase() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold mb-8">Key Achievements</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolioData.highlights.achievements.map((achievement, idx) => (
+            {portfolioData.highlights?.achievements?.map((achievement, idx) => (
               <div
                 key={idx}
                 className="bg-gradient-to-r from-purple-900/40 to-blue-900/40 border border-purple-500/20 rounded-lg p-6 hover:border-purple-500/50 transition-all"
@@ -263,10 +268,10 @@ export function PortfolioShowcase() {
       <section className="px-4 py-16">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-6">Let's Work Together</h2>
-          <p className="text-gray-300 text-lg mb-8">Interested in collaborating on AI projects or discussing your next big idea?</p>
+          <p className="text-gray-300 text-lg mb-8">Interested in collaborating or discussing your next big idea?</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://github.com/MSMuneerIqbal"
+              href="https://github.com/Tanveer600"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg transition-colors flex items-center justify-center gap-2"
@@ -275,7 +280,7 @@ export function PortfolioShowcase() {
               Visit GitHub
             </a>
             <a
-              href="mailto:muneeriqbal729@gmail.com"
+              href="mailto:contact@tanveer.dev"
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors"
             >
               Send Email
