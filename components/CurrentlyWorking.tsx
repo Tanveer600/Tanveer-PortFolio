@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cpu, Building2 } from "lucide-react";
+import { Cpu, Building2, Laptop, Rocket, Zap } from "lucide-react";
 
 const companies = [
   {
@@ -11,7 +11,7 @@ const companies = [
     description:
       "Developing enterprise web applications and food delivery application reporting systems using ASP.NET Core Web API, C#, and React.",
     color: "from-purple-500 to-indigo-600",
-    icon: "🚀",
+    icon: Rocket,
   },
   {
     name: "Techgenix Solution",
@@ -20,7 +20,7 @@ const companies = [
     description:
       "Designed and implemented robust backend services and full-stack features utilizing C#, Entity Framework Core, SQL Server, and React architecture.",
     color: "from-blue-500 to-cyan-600",
-    icon: "💻",
+    icon: Laptop,
   },
   {
     name: "Code 5 Technologies",
@@ -29,7 +29,7 @@ const companies = [
     description:
       "Built scalable web components and contributed to full-stack application development following formal education completion.",
     color: "from-emerald-500 to-teal-600",
-    icon: "⚡",
+    icon: Zap,
   },
 ];
 
@@ -82,8 +82,8 @@ export default function CurrentlyWorking() {
                 className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${company.color} opacity-0 group-hover:opacity-100 transition-opacity`}
               />
               <div className="flex items-start gap-4">
-                <div className="text-3xl group-hover:scale-110 transition-transform flex-shrink-0">
-                  {company.icon}
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-emerald-300 transition-transform group-hover:scale-105">
+                  <company.icon className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">

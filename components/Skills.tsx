@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2 } from "lucide-react";
+import { Cloud, Code2, PanelsTopLeft, Server } from "lucide-react";
 
 const skillCategories = [
   {
-    icon: "💻",
+    icon: Server,
     title: "Backend & .NET Architecture",
     color: "from-purple-500 to-indigo-600",
     barColor: "bg-gradient-to-r from-purple-500 to-indigo-500",
@@ -21,7 +21,7 @@ const skillCategories = [
     ],
   },
   {
-    icon: "🎨",
+    icon: PanelsTopLeft,
     title: "Frontend Development",
     color: "from-blue-500 to-cyan-600",
     barColor: "bg-gradient-to-r from-blue-500 to-cyan-500",
@@ -37,7 +37,7 @@ const skillCategories = [
     ],
   },
   {
-    icon: "☁️",
+    icon: Cloud,
     title: "Cloud, DevOps & Databases",
     color: "from-emerald-500 to-teal-600",
     barColor: "bg-gradient-to-r from-emerald-500 to-teal-500",
@@ -128,8 +128,8 @@ export default function Skills() {
             >
               {/* Category header */}
               <div className="flex items-center gap-3 mb-5">
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} bg-opacity-10 flex items-center justify-center text-lg`}>
-                  {cat.icon}
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} bg-opacity-10 flex items-center justify-center`}>
+                  <cat.icon className="h-5 w-5 text-emerald-300" />
                 </div>
                 <h3 className="font-semibold">{cat.title}</h3>
               </div>
@@ -157,11 +157,12 @@ export default function Skills() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-12 max-w-3xl mx-auto"
         >
-          <div className="glass-card rounded-2xl p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+          <div className="glass-card rounded-2xl p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
             {[
-              { value: "4+", label: "Years Experience" },
+              { value: "7+", label: "Years Experience" },
+              { value: "20+", label: "Enterprise Projects" },
+              { value: "20+", label: "E-commerce Projects" },
               { value: "10+", label: "Core Technologies" },
-              { value: "15+", label: "Enterprise Projects" },
               { value: "100%", label: "Clean Architecture" },
             ].map((s) => (
               <div key={s.label}>

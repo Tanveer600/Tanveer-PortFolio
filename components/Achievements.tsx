@@ -12,7 +12,7 @@ const achievements = [
   "Configured local development environments with Docker containers, ngrok network tunneling, and Kestrel endpoints",
   "Executed complex LINQ queries and data aggregation operations for high-performance reporting modules",
   "Full-stack software developer with professional experience spanning Mcode Technologies, Techgenix Solution, and Code 5 Technologies",
-  "Completed Bachelor's degree in Computer Science with a strong foundation in software engineering principles",
+  "Completed a bachelor's degree in Information Technology with a strong foundation in software engineering principles",
   "Continually advancing technical expertise in modern full-stack web technologies and cloud system architecture",
 ];
 

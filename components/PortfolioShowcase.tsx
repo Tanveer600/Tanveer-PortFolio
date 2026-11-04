@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import portfolioData from '@/data/portfolio-data.json';
-import { Github, ExternalLink, Lock, Star } from 'lucide-react';
+import { ExternalLink, Lock, Star } from 'lucide-react';
 
 interface Project {
   name: string;
@@ -204,17 +204,6 @@ export function PortfolioShowcase() {
 
                         {/* Links */}
                         <div className="flex gap-2 pt-4 border-t border-slate-700/50">
-                          {project.url && (
-                            <a
-                              href={project.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors text-sm flex-1"
-                            >
-                              <Github size={16} />
-                              Repository
-                            </a>
-                          )}
                           {project.liveUrl && (
                             <a
                               href={project.liveUrl}
@@ -268,16 +257,7 @@ export function PortfolioShowcase() {
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-6">Let's Work Together</h2>
           <p className="text-gray-300 text-lg mb-8">Interested in collaborating or discussing your next big idea?</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://github.com/Tanveer600"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg transition-colors flex items-center justify-center gap-2"
-            >
-              <Github size={20} />
-              Visit GitHub
-            </a>
+          <div className="flex justify-center">
             <a
               href="mailto:contact@tanveer.dev"
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors"

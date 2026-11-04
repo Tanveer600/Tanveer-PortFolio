@@ -1,139 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Sparkles, Github, Linkedin, ArrowDown, Code2 } from "lucide-react";
-import Link from "next/link";
-
-const roles = [
-  "Full-Stack Software Developer",
-  "ASP.NET Core & C# Engineer",
-  "React & Redux Developer",
-  "Clean Architecture Enthusiast",
-  "Entity Framework Core Specialist",
-  "Enterprise Solutions Builder",
-];
-
-function FloatingOrbs() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full"
-        style={{
-          background: "radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)",
-          top: "5%",
-          left: "-10%",
-        }}
-        animate={{ x: [0, 60, -30, 0], y: [0, -40, 30, 0] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full"
-        style={{
-          background: "radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)",
-          top: "40%",
-          right: "-8%",
-        }}
-        animate={{ x: [0, -50, 40, 0], y: [0, 50, -20, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute w-[400px] h-[400px] rounded-full"
-        style={{
-          background: "radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)",
-          bottom: "10%",
-          left: "40%",
-        }}
-        animate={{ x: [0, 30, -50, 0], y: [0, -30, 20, 0] }}
-        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-      />
-    </div>
-  );
-}
-
-function CodeRing() {
-  return (
-    <div className="relative w-72 h-72 md:w-80 md:h-80">
-      {/* Outer ring */}
-      <motion.div
-        className="absolute inset-0 rounded-full border border-purple-500/15"
-        animate={{ rotate: 360, scale: [1, 1.05, 1] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      />
-      {/* Middle ring */}
-      <motion.div
-        className="absolute inset-4 rounded-full border border-blue-500/10"
-        animate={{ rotate: -360, scale: [1, 0.95, 1] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-      />
-      {/* Center Icon */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <motion.div
-          className="w-28 h-28 rounded-full bg-gradient-to-br from-purple-500/10 to-blue-600/10 border border-purple-500/20 flex items-center justify-center"
-          animate={{ scale: [1, 1.08, 1] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Code2 className="h-12 w-12 text-purple-400/80" />
-        </motion.div>
-      </div>
-      {/* Orbiting dots */}
-      {[0, 72, 144, 216, 288].map((angle, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-3 h-3 rounded-full bg-purple-400/60 shadow-[0_0_10px_rgba(168,85,247,0.5)]"
-          style={{
-            top: "50%",
-            left: "50%",
-            marginLeft: -6,
-            marginTop: -6,
-          }}
-          animate={{
-            x: Math.cos((angle * Math.PI) / 180) * 130,
-            y: Math.sin((angle * Math.PI) / 180) * 130,
-            opacity: [0.3, 1, 0.3],
-          }}
-          transition={{
-            duration: 3 + i * 0.4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+import { ArrowDown, ArrowRight, BriefcaseBusiness, Linkedin, MapPin } from "lucide-react";
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const role = roles[roleIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < role.length) {
-            setDisplayText(role.slice(0, displayText.length + 1));
-          } else {
-            setTimeout(() => setIsDeleting(true), 2200);
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 25 : 70
-    );
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -141,175 +12,115 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[88vh] relative overflow-hidden flex items-center"
+      className="relative flex min-h-[92vh] items-center overflow-hidden pt-24"
     >
-      {/* Background */}
-      <div className="absolute inset-0 cyber-grid" />
-      <div className="absolute inset-0 dot-pattern opacity-20" />
-      <div className="scan-beam" />
-      <FloatingOrbs />
+      <div className="absolute inset-0 cyber-grid opacity-50" />
+      <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-emerald-500/[0.07] blur-[120px]" />
 
-      <div className="container mx-auto px-4 py-16 md:py-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left - Text Content */}
+      <div className="container relative z-10 mx-auto px-5 py-14 md:px-8 lg:py-20">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-6"
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="space-y-7"
           >
-            {/* Greeting badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-medium"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-purple-400" />
-              <span className="text-muted-foreground">Welcome to my portfolio</span>
-            </motion.div>
-
-            {/* Name */}
-            <div>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.25 }}
-                className="text-muted-foreground text-lg mb-2"
-              >
-                Hi, I&apos;m
-              </motion.p>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-none"
-              >
-                <span className="gradient-text">Tanveer Ahmed</span>
-              </motion.h1>
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-2 text-sm text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Full-stack developer · Open to opportunities
             </div>
 
-            {/* Typewriter role */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="glass-card rounded-2xl px-5 py-4 inline-flex items-center min-h-[52px]"
-            >
-              <span className="text-xl md:text-2xl font-semibold gradient-text-cool">
-                {displayText}
-              </span>
-              <motion.span
-                animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.7, repeat: Infinity }}
-                className="text-2xl font-light text-purple-400 ml-1"
-              >
-                |
-              </motion.span>
-            </motion.div>
+            <div>
+              <p className="mb-3 text-lg text-muted-foreground">Hello, I&apos;m</p>
+              <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl xl:text-7xl">
+                Tanveer
+                <br />
+                <span className="gradient-text">Ahmed.</span>
+              </h1>
+            </div>
 
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg"
-            >
-              Passionate{" "}
-              <span className="text-purple-400 font-medium">Full Stack Software Developer</span>{" "}
-              expert in crafting scalable backend services using{" "}
-              <span className="text-blue-400 font-medium">ASP.NET Core Web API & C#</span>, alongside dynamic user interfaces with{" "}
-              <span className="text-emerald-400 font-medium">React, Redux, and Redux-Saga</span>. 
-              Experienced in building enterprise architecture and clean code solutions.
-            </motion.p>
+            <div>
+              <h2 className="text-xl font-medium text-foreground sm:text-2xl">
+                Software Developer
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+                I build dependable, scalable web applications—from clean
+                backend APIs with <span className="text-emerald-300">ASP.NET Core and C#</span> to
+                intuitive interfaces with <span className="text-emerald-300">React</span>.
+              </p>
+            </div>
 
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-3 pt-2"
-            >
-              <Button
-                size="lg"
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button
                 onClick={() => scrollToSection("projects")}
-                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white shadow-lg shadow-purple-500/20 transition-all duration-300 text-base px-7"
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
               >
-                Explore My Work
-                <ArrowDown className="ml-2 h-4 w-4" />
-              </Button>
-              <Link href="https://github.com/Tanveer600" target="_blank">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white/10 hover:border-purple-500/50 hover:bg-purple-500/5 transition-all duration-300 text-base"
-                >
-                  <Github className="mr-2 h-4 w-4" />
-                  GitHub
-                </Button>
-              </Link>
-              <Link href="https://linkedin.com" target="_blank">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white/10 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all duration-300 text-base"
-                >
-                  <Linkedin className="mr-2 h-4 w-4" />
-                  LinkedIn
-                </Button>
-              </Link>
-            </motion.div>
+                View my work
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex h-12 items-center rounded-xl border border-white/10 px-5 text-sm font-medium text-foreground transition-colors hover:border-emerald-400/40 hover:bg-white/[0.03]"
+              >
+                Get in touch
+              </button>
+            </div>
 
-            {/* Stats row */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="flex gap-8 pt-5 border-t border-white/5"
-            >
-              {[
-                { value: "4+", label: "Years Exp." },
-                { value: "5+", label: "Enterprise Projects" },
-                { value: "3+", label: "Companies" },
-              ].map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold gradient-text">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
-                </div>
-              ))}
-            </motion.div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-emerald-400" />
+                Lahore, Pakistan
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <BriefcaseBusiness className="h-4 w-4 text-emerald-400" />
+                7+ years of experience
+              </span>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+            </div>
           </motion.div>
 
-          {/* Right - Visual */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="flex items-center justify-center"
+            transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
+            className="mx-auto w-full max-w-[410px] lg:max-w-[460px]"
           >
-            <CodeRing />
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] border border-emerald-300/15" />
+              <div className="absolute -inset-6 rounded-[2.4rem] border border-white/[0.04]" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-900 shadow-2xl shadow-black/40">
+                <Image
+                  src="/tanveer-ahmed.jpg"
+                  alt="Tanveer Ahmed, full-stack software developer"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 85vw, 460px"
+                  className="object-cover object-[center_24%]"
+                />
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      <button
+        onClick={() => scrollToSection("about")}
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-muted-foreground transition-colors hover:text-emerald-300 md:block"
       >
-        <motion.button
-          onClick={() => scrollToSection("about")}
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="text-muted-foreground/50 hover:text-purple-400 transition-colors"
-        >
-          <ArrowDown className="h-5 w-5" />
-        </motion.button>
-      </motion.div>
+        <ArrowDown className="h-5 w-5" />
+      </button>
     </section>
   );
 }

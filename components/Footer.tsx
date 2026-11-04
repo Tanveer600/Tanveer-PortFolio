@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ArrowUp, Sparkles, Heart } from "lucide-react";
+import { Linkedin, Mail, ArrowUp, Sparkles, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -10,11 +10,11 @@ const footerLinks = [
   { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
+  { name: "Resume", href: "#resume" },
   { name: "Contact", href: "#contact" },
 ];
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com/Tanveer600", label: "GitHub" },
   { icon: Linkedin, href: "https://www.linkedin.com/", label: "LinkedIn" },
   { icon: Mail, href: "mailto:tanveerkabeerkhan328@gmail.com", label: "Email" },
 ];

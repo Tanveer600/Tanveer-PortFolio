@@ -113,25 +113,6 @@ export default function GitHubStats() {
             </div>
           </motion.div>
 
-          {/* GitHub Profile Link */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-center"
-          >
-            <a
-              href="https://github.com/MSMuneerIqbal"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass-card hover:border-purple-500/30 text-sm font-medium transition-all group"
-            >
-              <Github className="h-4 w-4" />
-              View GitHub Profile
-              <Star className="h-3.5 w-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
-            </a>
-          </motion.div>
         </div>
       </div>
     </section>

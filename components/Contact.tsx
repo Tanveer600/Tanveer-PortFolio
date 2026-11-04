@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Github, Linkedin, Mail, MessageSquare, Send, Sparkles, Phone } from "lucide-react";
+import { Linkedin, Mail, MessageSquare, Send, Sparkles, Phone } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -16,7 +16,6 @@ export default function Contact() {
   };
 
   const socialLinks = [
-    { icon: Github, label: "GitHub", href: "https://github.com/Tanveer600", color: "hover:text-purple-400", desc: "Check out my repos" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/", color: "hover:text-blue-400", desc: "Let's connect" },
     { icon: Mail, label: "Email", href: "mailto:tanveerkabeerkhan328@gmail.com", color: "hover:text-emerald-400", desc: "tanveerkabeerkhan328@gmail.com" },
     { icon: Phone, label: "WhatsApp", href: "https://wa.me/923178599657", color: "hover:text-green-400", desc: "+92 317 8599657" },

@@ -1,28 +1,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, Briefcase, ExternalLink, GraduationCap } from "lucide-react";
+import { Award, Briefcase, Code2, ExternalLink, GraduationCap, Server } from "lucide-react";
 
-const certifications = [
+const focusAreas = [
   {
-    title: "Full-Stack Web Development & .NET Architecture",
-    org: "Professional Certification",
-    year: "2025",
-    icon: "💻",
+    title: "Full-stack .NET development",
+    org: "ASP.NET Core · C# · Clean Architecture",
+    icon: Code2,
     color: "from-purple-500 to-violet-600",
   },
   {
-    title: "Advanced React & State Management",
-    org: "Frontend Specialization",
-    year: "2025",
-    icon: "⚛️",
+    title: "Frontend engineering",
+    org: "React · Redux · Responsive interfaces",
+    icon: Code2,
     color: "from-blue-500 to-cyan-600",
   },
   {
-    title: "ASP.NET Core Web API & Entity Framework Core",
-    org: "Backend Engineering",
-    year: "2024",
-    icon: "⚡",
+    title: "API & data engineering",
+    org: "Web APIs · Entity Framework Core · SQL Server",
+    icon: Server,
     color: "from-emerald-500 to-teal-600",
   },
 ];
@@ -50,8 +47,8 @@ const experience = [
 
 const education = [
   {
-    degree: "Bachelor's Degree in Computer Science",
-    institution: "University / Institution",
+    degree: "Bachelor of Science in Information Technology",
+    institution: "The University of Lahore",
     period: "Completed 2023",
     desc: "Comprehensive study of software engineering principles, algorithms, database management, and web technologies.",
   },
@@ -81,14 +78,14 @@ export default function Certifications() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-sm font-medium text-blue-400 mb-6"
           >
             <Award className="h-3.5 w-3.5" />
-            Education & Certifications
+            Education & Expertise
           </motion.div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-            Credentials &{" "}
-            <span className="gradient-text-cool">Learning</span>
+            Education &{" "}
+            <span className="gradient-text-cool">Areas of Expertise</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Academic background and professional certifications
+            My academic background and the areas I work in every day.
           </p>
         </motion.div>
 
@@ -106,27 +103,26 @@ export default function Certifications() {
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
                   <Award className="h-5 w-5 text-blue-400" />
                 </div>
-                <h3 className="text-xl font-semibold">Certifications</h3>
+                <h3 className="text-xl font-semibold">Technical Focus</h3>
               </div>
               <div className="space-y-3">
-                {certifications.map((cert, i) => (
+                {focusAreas.map((area, i) => (
                   <motion.div
-                    key={i}
+                    key={area.title}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.1 }}
                     className="glass-card rounded-xl p-5 group relative overflow-hidden"
                   >
-                    <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${cert.color}`} />
+                    <div className={`absolute top-0 left-0 w-1 h-full bg-gradient-to-b ${area.color}`} />
                     <div className="flex items-start gap-3 pl-1">
-                      <span className="text-2xl">{cert.icon}</span>
+                      <area.icon className="h-5 w-5 shrink-0 text-emerald-300" />
                       <div className="flex-1 min-w-0">
                         <h4 className="font-semibold text-sm group-hover:text-blue-400 transition-colors">
-                          {cert.title}
+                          {area.title}
                         </h4>
-                        <p className="text-xs text-muted-foreground mt-0.5">{cert.org}</p>
-                        <span className="text-xs font-medium text-blue-400 mt-1 inline-block">{cert.year}</span>
+                        <p className="text-xs text-muted-foreground mt-1">{area.org}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -169,16 +165,14 @@ export default function Certifications() {
 
               {/* CV Link */}
               <motion.a
-                href="https://drive.google.com/file/d/1CgiCAF7Vu6qtKUCbAJJVfiSftsMqvjx1/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#resume"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.4 }}
                 className="glass-card rounded-xl p-4 flex items-center justify-between group hover:border-purple-500/30 transition-all mt-3"
               >
-                <span className="text-sm font-medium">View Full CV</span>
+                <span className="text-sm font-medium">View CV</span>
                 <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-purple-400 transition-colors" />
               </motion.a>
             </div>

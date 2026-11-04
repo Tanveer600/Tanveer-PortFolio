@@ -1,35 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, FileText, ExternalLink } from "lucide-react";
+import { Briefcase, GraduationCap, FileText, ExternalLink, Download } from "lucide-react";
 
 const experience = [
   {
     title: "Software Developer",
     company: "Mcode Technologies",
-    period: "Present",
-    desc: "Developing enterprise web applications and food delivery application reporting systems using ASP.NET Core Web API and React.",
+    period: "2022 – 2026",
+    desc: "Built reporting modules and backend services for food delivery analytics, processing 50,000+ daily order records. Improved reporting query performance by 45%.",
   },
   {
     title: "Software Developer",
     company: "Techgenix Solution",
-    period: "1.5 Years",
-    desc: "Designed and implemented robust backend services and full-stack features utilizing C#, SQL Server, and React architecture.",
+    period: "2019 – 2022",
+    desc: "Developed enterprise applications and ERP modules with ASP.NET Core and React, supporting 5,000+ active users.",
   },
   {
     title: "Software Developer",
     company: "Code 5 Technologies",
-    period: "1 Year",
-    desc: "Built scalable web components and contributed to full-stack application development following formal education completion.",
+    period: "Earlier",
+    desc: "Designed and maintained 15+ production backend APIs and .NET MVC applications, and optimized SQL procedures for core transactional modules.",
   },
 ];
 
 const education = [
   {
-    degree: "Bachelor's Degree in Computer Science",
-    institution: "University / Institution",
+    degree: "Bachelor of Science in Information Technology",
+    institution: "The University of Lahore",
     period: "Completed 2023",
-    desc: "Comprehensive study of software engineering principles, algorithms, database management, and web technologies.",
+    desc: "Graduated in 2023 with a CGPA of 3.2 / 4.0.",
   },
 ];
 
@@ -69,7 +69,7 @@ export default function Resume() {
             My professional journey and academic background
           </p>
           <motion.a
-            href="https://drive.google.com/file/d/1CgiCAF7Vu6qtKUCbAJJVfiSftsMqvjx1/view?usp=drive_link"
+            href="/Tanveer-Ahmed-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.03 }}
@@ -77,8 +77,30 @@ export default function Resume() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-card hover:border-purple-500/30 text-sm font-medium transition-all"
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            View Full CV
+            View CV in new tab
           </motion.a>
+          <a
+            href="/Tanveer-Ahmed-Resume.pdf"
+            download="Tanveer-Ahmed-Resume.pdf"
+            className="ml-3 inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/5"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download CV
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto mb-12 max-w-5xl overflow-hidden rounded-2xl border border-border bg-white shadow-xl"
+        >
+          <iframe
+            src="/Tanveer-Ahmed-Resume.pdf#view=FitH"
+            title="Tanveer Ahmed resume"
+            className="h-[75vh] min-h-[600px] w-full"
+          />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">

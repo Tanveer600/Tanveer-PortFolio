@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Star, Lock } from "lucide-react";
+import { BriefcaseBusiness, Database, Globe2, Star, Lock } from "lucide-react";
 import { useState } from "react";
 
 const projectCategories = [
   {
-    icon: "💼",
+    icon: BriefcaseBusiness,
     category: "Enterprise ERP & Business Systems",
     desc: "Scalable enterprise resource planning and reporting platforms",
     color: "from-purple-500 to-indigo-600",
@@ -15,7 +15,6 @@ const projectCategories = [
         title: "Nexa ERP",
         description: "Comprehensive Enterprise Resource Planning platform built with Clean Architecture and advanced LINQ queries",
         tags: ["ASP.NET Core", "C#", "React", "SQL Server", "Entity Framework"],
-        demo: "https://github.com/Tanveer600",
         featured: true,
       },
       {
@@ -29,40 +28,36 @@ const projectCategories = [
         title: "ERP Employee Management System",
         description: "Corporate HR records, attendance tracking, and internal data administration platform",
         tags: ["ASP.NET Core", "SQL Server", "C#"],
-        demo: "https://localhost:44309/",
         featured: true,
       },
       {
         title: "Digital Data Logistics (DDL)",
         description: "Employee enrollment records, data entry, tracking, and management system",
         tags: ["ASP.NET Core", "Web API", "SQL Server"],
-        demo: "https://localhost:44382/Home/Login",
       },
     ],
   },
   {
-    icon: "🌐",
-    category: "Full-Stack Web Applications",
-    desc: "Modern web applications with robust backends and dynamic frontends",
+    icon: Globe2,
+    category: "E-Commerce & Full-Stack Web Projects",
+    desc: "Selected work from 20+ e-commerce projects, spanning online commerce and full-stack applications",
     color: "from-blue-500 to-cyan-600",
     projects: [
       {
         title: "E-Commerce Web Project",
-        description: "Dynamic e-commerce features with interactive frontend components and robust backend API endpoints",
+        description: "Built full-stack shopping and online checkout features for a catalog of 5,000+ active product listings.",
         tags: ["ASP.NET MVC", "AngularJS", "Web API", "SQL Server"],
-        demo: "https://github.com/Tanveer600",
         featured: true,
       },
       {
         title: "Professional Portfolio",
         description: "Modern developer portfolio website showcasing full-stack expertise and projects",
         tags: ["React", "TypeScript", "Tailwind CSS"],
-        demo: "https://github.com/Tanveer600",
       },
     ],
   },
   {
-    icon: "⚙️",
+    icon: Database,
     category: "Backend & Database Architecture",
     desc: "RESTful APIs, database optimization, and scalable backend services",
     color: "from-emerald-500 to-teal-600",
@@ -71,14 +66,12 @@ const projectCategories = [
         title: "Clean Architecture Web API",
         description: "Enterprise backend service implementation utilizing Repository Pattern and Dependency Injection",
         tags: ["C#", "ASP.NET Core", "EF Core", "JWT Auth"],
-        demo: "https://github.com/Tanveer600",
         featured: true,
       },
       {
         title: "SQL Server Query Optimizer",
         description: "Complex LINQ query aggregations, stored procedures, and performance tuning scripts",
         tags: ["SQL Server", "LINQ", "Stored Procedures"],
-        demo: "https://github.com/Tanveer600",
       },
     ],
   },
@@ -94,10 +87,8 @@ export default function Projects() {
     ? projectCategories
     : projectCategories.slice(0, 3);
 
-  const totalProjects = projectCategories.reduce((sum, cat) => sum + cat.projects.length, 0);
-
   return (
-    <section id="projects" className="relative py-12 md:py-16">
+    <section id="projects" className="relative py-12 md:py-16 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-purple-600/4 rounded-full blur-[120px]" />
         <div className="dot-pattern absolute inset-0 opacity-30" />
@@ -120,7 +111,7 @@ export default function Projects() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-sm font-medium text-emerald-400 mb-6"
           >
             <Star className="h-3.5 w-3.5" />
-            {totalProjects}+ Projects & Portfolio
+            Selected Projects & Case Studies
           </motion.div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
             My{" "}
@@ -159,7 +150,7 @@ export default function Projects() {
                   : "glass-card text-muted-foreground hover:text-white hover:border-purple-500/30"
               }`}
             >
-              {cat.icon} {cat.category}
+              <cat.icon className="mr-1 inline-block h-4 w-4 align-[-3px]" /> {cat.category}
             </button>
           ))}
         </motion.div>
@@ -175,7 +166,9 @@ export default function Projects() {
             className="mb-9"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-2xl">{catGroup.icon}</span>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] text-emerald-300">
+                <catGroup.icon className="h-5 w-5" />
+              </div>
               <div>
                 <h3 className="text-xl font-semibold">{catGroup.category}</h3>
                 <p className="text-sm text-muted-foreground">
@@ -221,48 +214,12 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {project.demo ? (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-white/5 hover:bg-purple-500/10 text-sm font-medium text-muted-foreground hover:text-purple-400 border border-white/5 hover:border-purple-500/30 transition-all"
-                    >
-                      <Github size={14} />
-                      View Project / Repository
-                      <ExternalLink size={12} className="opacity-40" />
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center justify-center gap-2 w-full py-2 rounded-lg bg-white/5 text-sm text-muted-foreground/50 border border-white/5 cursor-not-allowed">
-                      <Lock size={14} />
-                      Private Repository
-                    </span>
-                  )}
                 </motion.div>
               ))}
             </div>
           </motion.div>
         ))}
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mt-8"
-        >
-          <a
-            href="https://github.com/Tanveer600"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass-card hover:border-purple-500/30 text-sm font-medium transition-all group"
-          >
-            <Github className="h-4 w-4" />
-            Explore All Repositories on GitHub (Tanveer600)
-            <ExternalLink size={12} className="opacity-40 group-hover:opacity-100 transition-opacity" />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

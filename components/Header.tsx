@@ -4,13 +4,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Sparkles, Menu, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import Image from "next/image";
 
 const menuItems = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
+  { name: "Resume", href: "#resume" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -18,7 +18,7 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -49,7 +49,7 @@ export default function Header() {
       <div
         className={`transition-all duration-500 ${
           isScrolled
-            ? "glass-strong shadow-lg shadow-purple-500/5"
+            ? "glass-strong shadow-lg shadow-black/10"
             : "bg-transparent"
         }`}
       >
@@ -62,17 +62,10 @@ export default function Header() {
               onClick={() => scrollTo("#home")}
               className="flex items-center gap-2.5 group"
             >
-              <div className="relative">
-                <Image
-                  src="/logo.svg"
-                  alt="Tanveer Ahmed logo"
-                  width={36}
-                  height={36}
-                  className="rounded-lg group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all"
-                  priority
-                />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-300/[0.08] text-xs font-bold tracking-tight text-emerald-200 transition-colors group-hover:bg-emerald-300/[0.14]">
+                TA
               </div>
-              <span className="text-xl font-bold gradient-text">Tanveer</span>
+              <span className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">Tanveer Ahmed</span>
             </motion.button>
 
             {/* Desktop nav */}
@@ -86,10 +79,10 @@ export default function Header() {
                 >
                   <button
                     onClick={() => scrollTo(item.href)}
-                    className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-white transition-colors group"
+                    className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
                   >
                     {item.name}
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-gradient-to-r from-purple-500 to-blue-500 group-hover:w-3/4 transition-all duration-300 rounded" />
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-emerald-400 group-hover:w-3/4 transition-all duration-300 rounded" />
                   </button>
                 </motion.li>
               ))}
@@ -101,21 +94,21 @@ export default function Header() {
                 <motion.button
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="w-9 h-9 rounded-lg glass-card flex items-center justify-center hover:border-purple-500/30 transition-all"
+                  onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                  className="w-9 h-9 rounded-lg glass-card flex items-center justify-center hover:border-emerald-400/30 transition-all"
                   aria-label="Toggle theme"
                 >
-                  {theme === "dark" ? (
+                  {resolvedTheme === "dark" ? (
                     <Sun className="h-4 w-4 text-yellow-400" />
                   ) : (
-                    <Moon className="h-4 w-4 text-purple-400" />
+                    <Moon className="h-4 w-4 text-emerald-300" />
                   )}
                 </motion.button>
               )}
 
               <button
                 onClick={() => scrollTo("#contact")}
-                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white text-sm font-medium transition-all duration-300 shadow-lg shadow-purple-500/15"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold transition-colors duration-300"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Get in Touch
@@ -155,7 +148,7 @@ export default function Header() {
                   >
                     <button
                       onClick={() => scrollTo(item.href)}
-                      className="w-full text-left px-4 py-3 rounded-lg text-muted-foreground hover:text-white hover:bg-white/5 transition-colors text-sm font-medium"
+                      className="w-full text-left px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors text-sm font-medium"
                     >
                       {item.name}
                     </button>

@@ -182,7 +182,7 @@ export default function About() {
                 </div>
               </div>
               <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                Full-Stack Software Developer with <span className="text-purple-400 font-semibold">4+ years</span> of
+                Full-Stack Software Developer with <span className="text-purple-400 font-semibold">7+ years</span> of
                 professional experience specializing in robust backend engineering using <span className="text-purple-400 font-semibold">ASP.NET Core Web API, C#, Entity Framework Core</span>, 
                 and modern frontend development using <span className="text-purple-400 font-semibold">React, Redux, and Redux-Saga</span>. 
                 Experienced in architecting enterprise resource planning systems like <span className="text-purple-400 font-semibold">Nexa ERP</span> and food delivery analytics reporting modules.
@@ -198,7 +198,7 @@ export default function About() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="glass-card rounded-2xl p-6 flex flex-col justify-center"
           >
-            <AnimatedCounter value={4} suffix="+" label="Years Experience" />
+            <AnimatedCounter value={7} suffix="+" label="Years Experience" />
           </motion.div>
 
           <motion.div
@@ -208,7 +208,7 @@ export default function About() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="glass-card rounded-2xl p-6 flex flex-col justify-center"
           >
-            <AnimatedCounter value={5} suffix="+" label="Enterprise Projects" />
+            <AnimatedCounter value={20} suffix="+" label="Enterprise Projects" />
           </motion.div>
 
           {/* Expertise cards - 2 cols each */}

@@ -2,10 +2,9 @@
   "profile": {
     "name": "Tanveer Ahmed",
     "title": "Full Stack .NET Developer & ASP.NET Core Specialist",
-    "bio": "Dedicated Full Stack Software Developer with 4 years of professional experience specializing in robust backend engineering using ASP.NET Core Web API, C#, Entity Framework Core, and modern frontend development using React, Redux, and Redux-Saga.",
+    "bio": "Dedicated Full Stack Software Developer with 7 years of professional experience specializing in robust backend engineering using ASP.NET Core Web API, C#, Entity Framework Core, and modern frontend development using React, Redux, and Redux-Saga.",
     "location": "Lahore, Pakistan",
     "email": "tanveerkabeerkhan328@gmail.com",
-    "github": "https://github.com/Tanveer600",
     "portfolio": ""
   },
   "skills": {
@@ -113,7 +112,7 @@
   ],
   "highlights": {
     "achievements": [
-      "4+ years of professional experience in full-stack .NET and React development",
+      "7+ years of professional experience in full-stack .NET and React development",
       "Expertise in Clean Architecture, Repository Pattern, and LINQ optimization",
       "Architected scalable Enterprise Resource Planning (ERP) solutions",
       "Developed high-performance real-time reporting and analytics modules"
